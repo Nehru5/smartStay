@@ -1,0 +1,447 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - ZOYO</title>
+
+<style>
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#f4f6f9;
+overflow-x:hidden;
+}
+
+/* DASHBOARD CONTAINER */
+
+.dashboard{
+padding:40px;
+}
+
+/* HERO SECTION */
+
+.hero{
+background:linear-gradient(135deg,#c33764,#1d2671);
+padding:50px;
+border-radius:25px;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+margin-bottom:40px;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:300px;
+height:300px;
+background:rgba(255,255,255,0.08);
+border-radius:50%;
+top:-100px;
+right:-100px;
+}
+
+.hero-left{
+z-index:2;
+}
+
+.hero-left h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.hero-left p{
+font-size:18px;
+opacity:0.9;
+}
+
+.hero-right{
+z-index:2;
+text-align:center;
+}
+
+.hero-right img{
+width:140px;
+height:140px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid white;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-bottom:40px;
+}
+
+.stat-card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+position:relative;
+overflow:hidden;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+}
+
+.stat-card::before{
+content:'';
+position:absolute;
+width:100px;
+height:100px;
+background:linear-gradient(135deg,#c33764,#1d2671);
+opacity:0.1;
+border-radius:50%;
+top:-30px;
+right:-30px;
+}
+
+.stat-card h2{
+font-size:40px;
+color:#c33764;
+margin-bottom:10px;
+}
+
+.stat-card p{
+font-size:17px;
+color:#555;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+font-size:30px;
+margin-bottom:20px;
+color:#1d2671;
+}
+
+/* BOOKINGS TABLE */
+
+.table-container{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+overflow-x:auto;
+}
+
+.bookings{
+width:100%;
+border-collapse:collapse;
+}
+
+.bookings th{
+background:linear-gradient(135deg,#c33764,#1d2671);
+color:white;
+padding:15px;
+font-size:16px;
+}
+
+.bookings td{
+padding:15px;
+border-bottom:1px solid #eee;
+text-align:center;
+}
+
+.bookings tr{
+transition:0.3s;
+}
+
+.bookings tr:hover{
+background:#fff0f5;
+transform:scale(1.01);
+}
+
+/* STATUS */
+
+.status{
+padding:8px 15px;
+border-radius:30px;
+font-size:14px;
+font-weight:bold;
+display:inline-block;
+}
+
+.booked{
+background:#d4f8d4;
+color:green;
+}
+
+.cancelled{
+background:#ffd6d6;
+color:red;
+}
+
+.completed{
+background:#dbeafe;
+color:#2563eb;
+}
+
+/* BUTTONS */
+
+.action-buttons{
+margin-top:30px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 24px;
+background:linear-gradient(135deg,#c33764,#1d2671);
+color:white;
+text-decoration:none;
+border-radius:12px;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.btn:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+/* EMPTY */
+
+.empty{
+padding:30px;
+text-align:center;
+font-size:18px;
+color:#777;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.dashboard{
+padding:20px;
+}
+
+.hero{
+padding:30px;
+text-align:center;
+justify-content:center;
+gap:20px;
+}
+
+.hero-left h1{
+font-size:30px;
+}
+
+.hero-right img{
+width:110px;
+height:110px;
+}
+
+.section-title{
+font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+<div class="hero-left">
+
+<h1>
+Welcome, {{ user.name }} 👋
+</h1>
+
+<p>
+Manage your luxury room bookings with SmartStay
+</p>
+
+</div>
+
+<div class="hero-right">
+
+{% if user.profile_image %}
+
+<img src="{{ user.profile_image.url }}" alt="Profile">
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat-card">
+
+<h2>
+{{ bookings|length }}
+</h2>
+
+<p>Total Bookings</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>₹{{ total_spent }}</h2>
+
+<p>Total Spending</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>{{ active_bookings }}</h2>
+
+<p>Active Stays</p>
+
+</div>
+
+</div>
+
+<!-- BOOKINGS -->
+
+<h2 class="section-title">
+My Bookings
+</h2>
+
+<div class="table-container">
+
+<table class="bookings">
+
+<tr>
+
+<th>Room</th>
+
+<th>Check-in</th>
+
+<th>Check-out</th>
+
+<th>Total Price</th>
+
+<th>Status</th>
+
+</tr>
+
+{% for booking in bookings %}
+
+<tr>
+
+<td>
+Room {{ booking.room.room_number }}
+</td>
+
+<td>
+{{ booking.check_in }}
+</td>
+
+<td>
+{{ booking.check_out }}
+</td>
+
+<td>
+₹{{ booking.total_price }}
+</td>
+
+<td>
+
+{% if booking.status == "booked" %}
+
+<span class="status booked">
+Booked
+</span>
+
+{% elif booking.status == "cancelled" %}
+
+<span class="status cancelled">
+Cancelled
+</span>
+
+{% else %}
+
+<span class="status completed">
+Completed
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="5" class="empty">
+No bookings found
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+
+<div class="action-buttons">
+
+<a href="/rooms/" class="btn">
+Book Another Room
+</a>
+
+<a href="/logout/" class="btn">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
+
+{% endblock %}

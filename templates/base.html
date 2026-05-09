@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Room Booking</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family: 'Segoe UI', Arial, sans-serif;
+background:#f4f6f9;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:linear-gradient(135deg,#1d2671,#c33764);
+padding:15px 40px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo{
+color:white;
+font-size:26px;
+font-weight:bold;
+}
+
+.logo span{
+font-size:13px;
+color:#ffd;
+font-style:italic;
+display:block;
+}
+
+/* NAV LINKS */
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-size:16px;
+transition:0.3s;
+padding:6px 10px;
+border-radius:5px;
+}
+
+.nav-links a:hover{
+background:white;
+color:#c33764;
+}
+
+/* PAGE CONTAINER */
+
+.container{
+padding:40px;
+min-height:80vh;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+SmartStay
+<span>Zone Of Your Own</span>
+</div>
+
+<div class="nav-links">
+<a href="/">Home</a>
+<a href="/rooms/">Rooms</a>
+<a href="/dashboard/">Dashboard</a>
+<a href="/login/">Login</a>
+<a href="/signup/">Signup</a>
+</div>
+
+</div>
+
+<div class="container">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+</body>
+</html>

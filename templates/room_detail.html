@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room {{ room.room_number }} - ZOYO</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      /* padding: 20px; */
+    }
+
+    h1 {
+      text-align:center;
+      margin-bottom:30px;
+      color:#333;
+    }
+
+    .room-detail-container{
+      display:flex;
+      flex-wrap:wrap;
+      gap:40px;
+      margin-top:20px;
+      max-width:1000px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .image-section{
+      flex:1;
+      min-width:300px;
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .room-image{
+      width:100%;
+      border-radius:12px;
+      object-fit:cover;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+
+    .room-image:hover{
+      transform:scale(1.03);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .room-info{
+      flex:1;
+      min-width:300px;
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .room-info p{
+      font-size:16px;
+      color:#555;
+      margin-bottom:12px;
+    }
+
+    .room-info b{
+      color:#c33764;
+    }
+
+    .book-btn{
+      display:inline-block;
+      margin-top:15px;
+      padding:12px 25px;
+      background:linear-gradient(135deg,#c33764,#1d2671);
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      border-radius:8px;
+      transition:0.3s;
+    }
+
+    .book-btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    @media(max-width:768px){
+      .room-detail-container{
+        flex-direction:column;
+        gap:30px;
+      }
+      .room-info, .image-section{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Room {{ room.room_number }}</h1>
+
+<div class="room-detail-container">
+
+  <div class="image-section">
+    {% for img in images %}
+      <img src="{{ img.image.url }}" class="room-image" alt="Room Image">
+    {% endfor %}
+  </div>
+
+  <div class="room-info">
+    <p><b>Type:</b> {{ room.room_type }}</p>
+    <p><b>Capacity:</b> {{ room.capacity }} Persons</p>
+    <p><b>Price:</b> ₹{{ room.price }}</p>
+    <p><b>Description:</b></p>
+    <p>{{ room.description }}</p>
+
+    <a href="/book-room/{{ room.id }}/" class="book-btn">Book Now</a>
+  </div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock %}
